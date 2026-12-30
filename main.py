@@ -9,13 +9,12 @@ import logging
 import os
 import random
 import re
-import secrets
 import time
 import uuid
 from datetime import date, timedelta
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, Request, Response
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -555,14 +554,7 @@ def make_app(call=llm):
         return {"status": "ok"}
 
     @app.post("/tickets", response_model=TicketOut)
-    def handle(body: TicketIn, response: Response, request: Request):
-        api_token = os.environ.get("TICKETSENSE_API_KEY")
-        if os.environ.get("GROQ_API_KEY") and not api_token:
-            raise HTTPException(status_code=503, detail="API access is not configured")
-        if api_token and not secrets.compare_digest(
-            request.headers.get("X-API-Key", ""), api_token
-        ):
-            raise HTTPException(status_code=401, detail="Invalid API key")
+    def handle(body: TicketIn, response: Response):
         request_id = uuid.uuid4().hex[:8]
         response.headers["X-Request-ID"] = request_id
         start = time.perf_counter()
