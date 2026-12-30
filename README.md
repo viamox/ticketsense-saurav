@@ -85,7 +85,7 @@ Invalid input returns HTTP 422. If Groq is unavailable or its quota is exhausted
 
 ## Observed live verification
 
-After `GROQ_API_KEY` was added and the Render update reached **Live**, the following checks were run against the public URL:
+After the public deployment reached **Live** on 31 December 2026 (IST), the following checks were run against the public URL with no caller credential:
 
 | Check | Observed result |
 | --- | --- |
@@ -97,15 +97,15 @@ The live ticket response was:
 
 ```json
 {
-  "request_id": "a15fab0a",
+  "request_id": "d0fbcaec",
   "intent": "track_order",
   "action": "SHARE_STATUS",
-  "reply": "Your order KRT-938487 is currently placed and is expected to be shipped by 2026-12-14.",
+  "reply": "Your order KRT-938487 is currently placed and is expected to be shipped soon. The estimated delivery date is 2026-12-14.",
   "needs_human": false
 }
 ```
 
-Render's structured log for `LIVE-01` recorded `error: null`, `action: SHARE_STATUS`, `needs_human: false`, and `duration_ms: 7122.8`. These observations verify one end-to-end live request; they are not a new statistical evaluation of the model.
+The public test used ticket ID `PUBLIC-01` and returned `X-Request-ID: d0fbcaec`. This verifies one end-to-end live request without an external API key; it is not a new statistical evaluation of the model. The earlier authenticated test also returned a valid order response, before the caller-key requirement was removed.
 
 ## Capstone result and limits
 
